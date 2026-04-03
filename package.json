@@ -1,0 +1,153 @@
+{
+  "name": "specmind",
+  "displayName": "SpecMind — Spec-Driven AI Development",
+  "description": "Claude writes your code and spec simultaneously. Living spec context for AI coding.",
+  "version": "0.1.0",
+  "publisher": "Priyanshu619",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Priyanshu619/specmind"
+  },
+  "bugs": {
+    "url": "https://github.com/Priyanshu619/specmind/issues"
+  },
+  "homepage": "https://github.com/Priyanshu619/specmind#readme",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "AI",
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "ai",
+    "spec",
+    "claude",
+    "code generation",
+    "documentation"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "specmind.openChat",
+        "title": "SpecMind: Open Chat",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "specmind.initSpec",
+        "title": "SpecMind: Initialize Spec for this Project"
+      },
+      {
+        "command": "specmind.viewCoverage",
+        "title": "SpecMind: View Spec Coverage Report"
+      },
+      {
+        "command": "specmind.setApiKey",
+        "title": "SpecMind: Set Claude API Key"
+      },
+      {
+        "command": "specmind.refreshSpec",
+        "title": "SpecMind: Refresh Spec Explorer",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "specmind.openSpecFile",
+        "title": "SpecMind: Open Spec File"
+      },
+      {
+        "command": "specmind.runDriftCheck",
+        "title": "SpecMind: Run Drift Check on Current File"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "specmind-sidebar",
+          "title": "SpecMind",
+          "icon": "$(book)"
+        }
+      ]
+    },
+    "views": {
+      "specmind-sidebar": [
+        {
+          "id": "specmindExplorer",
+          "name": "Spec Explorer",
+          "icon": "$(book)",
+          "contextualTitle": "SpecMind"
+        },
+        {
+          "id": "specmindFiles",
+          "name": "Spec Files",
+          "icon": "$(files)"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "specmind.refreshSpec",
+          "when": "view == specmindExplorer",
+          "group": "navigation"
+        },
+        {
+          "command": "specmind.openChat",
+          "when": "view == specmindExplorer",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "specmind.runDriftCheck",
+          "group": "specmind"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "SpecMind",
+      "properties": {
+        "specmind.autoUpdateSpec": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically update spec files when Claude writes code"
+        },
+        "specmind.showDriftWarnings": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show inline warnings when code drifts from spec"
+        },
+        "specmind.specContextFolder": {
+          "type": "string",
+          "default": ".speccontext",
+          "description": "Folder name for spec files"
+        },
+        "specmind.maxContextTokens": {
+          "type": "number",
+          "default": 8000,
+          "description": "Max tokens of spec context to send to Claude"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "node-fetch": "^3.3.2"
+  }
+}
