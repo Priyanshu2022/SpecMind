@@ -8,12 +8,12 @@
   "icon": "media/icon.png",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Priyanshu619/specmind"
+    "url": "https://github.com/Priyanshu2022/SpecMind"
   },
   "bugs": {
-    "url": "https://github.com/Priyanshu619/specmind/issues"
+    "url": "https://github.com/Priyanshu2022/SpecMind/issues"
   },
-  "homepage": "https://github.com/Priyanshu619/specmind#readme",
+  "homepage": "https://github.com/Priyanshu2022/SpecMind#readme",
   "engines": {
     "vscode": "^1.85.0"
   },
